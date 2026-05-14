@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Achintya — LANG2068 Learning Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #1a1714; --muted: #6b6560; --faint: #f4f1ec; --line: #ddd9d2;
+    --accent: #b85c38; --accent-light: #f7ede6; --white: #fff;
+  }
+  body { font-family: 'DM Sans', sans-serif; background: #faf8f5; color: var(--ink); }
+
+  .hero {
+    background: var(--ink); color: var(--white);
+    padding: 5rem 2rem 4rem; text-align: center; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 60% 0%, rgba(184,92,56,0.22) 0%, transparent 65%);
+  }
+  .hero-tag {
+    display: inline-block; font-size: 0.7rem; font-weight: 500;
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent);
+    border: 1px solid rgba(184,92,56,0.5); padding: 0.35rem 0.9rem;
+    border-radius: 2rem; margin-bottom: 1.6rem; position: relative;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 6vw, 3.8rem);
+    font-weight: 600; line-height: 1.15; margin-bottom: 0.8rem; position: relative;
+  }
+  .hero h1 em { font-style: italic; color: #d4845f; }
+  .hero-sub { font-size: 0.95rem; color: rgba(255,255,255,0.45); letter-spacing: 0.05em; position: relative; margin-bottom: 2.5rem; }
+  .hero-meta { display: flex; justify-content: center; gap: 2.5rem; flex-wrap: wrap; position: relative; }
+  .hero-meta span { font-size: 0.8rem; color: rgba(255,255,255,0.4); }
+  .hero-meta span strong { display: block; font-size: 0.85rem; color: rgba(255,255,255,0.82); font-weight: 400; margin-bottom: 0.15rem; }
+
+  .container { max-width: 860px; margin: 0 auto; padding: 0 2rem; }
+  section { padding: 4rem 0; border-bottom: 1px solid var(--line); }
+  section:last-child { border-bottom: none; }
+
+  .section-label { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.6rem; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 1.75rem; font-weight: 600; margin-bottom: 1.5rem; line-height: 1.25; }
+
+  .intro-body { font-size: 1rem; line-height: 1.85; color: #3a3632; max-width: 680px; }
+  .intro-body p + p { margin-top: 1rem; }
+
+  .ilos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+  .ilo-card { background: var(--white); border: 1px solid var(--line); border-radius: 10px; padding: 1.2rem 1.4rem; display: flex; gap: 1rem; align-items: flex-start; }
+  .ilo-num { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--accent); font-weight: 400; line-height: 1; flex-shrink: 0; margin-top: 0.1rem; }
+  .ilo-text { font-size: 0.85rem; line-height: 1.6; color: #4a4642; }
+
+  .assessments { display: flex; flex-direction: column; gap: 2rem; }
+  .assessment-card { background: var(--white); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .assessment-header { display: flex; align-items: center; gap: 1rem; padding: 1.4rem 1.6rem; border-bottom: 1px solid var(--line); }
+  .assessment-badge { background: var(--faint); border: 1px solid var(--line); border-radius: 8px; padding: 0.5rem 0.8rem; text-align: center; flex-shrink: 0; }
+  .assessment-badge .num { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--accent); line-height: 1; }
+  .assessment-badge .lbl { font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-top: 0.2rem; }
+  .assessment-title { font-weight: 500; font-size: 1rem; }
+  .assessment-subtitle { font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem; }
+  .assessment-body { padding: 1.4rem 1.6rem; }
+
+  .video-wrap { width: 100%; aspect-ratio: 16/9; background: #111; border-radius: 8px; overflow: hidden; margin-bottom: 1.2rem; }
+  .video-wrap iframe, .video-wrap video { width: 100%; height: 100%; border: none; display: block; }
+
+  .speech-excerpt { background: var(--faint); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: 1rem 1.2rem; margin-bottom: 1.2rem; }
+  .speech-excerpt-label { font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem; font-weight: 500; }
+  .speech-excerpt p { font-size: 0.88rem; line-height: 1.75; color: #3a3632; font-style: italic; }
+
+  .reflection h4 { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.6rem; }
+  .reflection p { font-size: 0.9rem; line-height: 1.8; color: #3a3632; }
+  .reflection p + p { margin-top: 0.75rem; }
+
+  .pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+  .pill { font-size: 0.72rem; padding: 0.3rem 0.75rem; border-radius: 2rem; background: var(--faint); border: 1px solid var(--line); color: var(--muted); }
+  .pill.accent { background: var(--accent-light); border-color: rgba(184,92,56,0.3); color: var(--accent); }
+
+  .journey { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin-top: 1.5rem; }
+  .journey-step { padding: 1.6rem; border-right: 1px solid var(--line); }
+  .journey-step:last-child { border-right: none; }
+  .step-icon { font-size: 1.4rem; margin-bottom: 0.8rem; }
+  .step-label { font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.4rem; }
+  .step-headline { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; line-height: 1.3; }
+  .step-note { font-size: 0.8rem; color: #5a5652; line-height: 1.6; }
+
+  footer { text-align: center; padding: 2.5rem 2rem; font-size: 0.78rem; color: var(--muted); }
+
+  @media (max-width: 600px) {
+    .journey { grid-template-columns: 1fr; }
+    .journey-step { border-right: none; border-bottom: 1px solid var(--line); }
+    .journey-step:last-child { border-bottom: none; }
+    .hero { padding: 3.5rem 1.2rem 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-tag">LANG2068 · Speaking with Impact</div>
+  <h1>Achintya's<br><em>Learning Portfolio</em></h1>
+  <p class="hero-sub">HKUST · 2025–26 Spring · Section T03</p>
+  <div class="hero-meta">
+    <span><strong>Course</strong>LANG2068</span>
+    <span><strong>Assessment</strong>Portfolio (10%)</span>
+    <span><strong>Coordinator</strong>Martin Eastwood</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <section>
+    <p class="section-label">Introduction</p>
+    <h2 class="section-title">My Journey as a Speaker</h2>
+    <div class="intro-body">
+      <p>This portfolio traces my growth across three assessed speeches in LANG2068: Speaking with Impact. Each performance pushed me further — in preparation, in delivery, and in how honestly I reflect on what went wrong and what improved.</p>
+      <p>My first assessment was my hardest: I wasn't feeling well, my voice cracked, and I ran over time. It was humbling. But it sharpened my focus for Assessment 2, where I came in far better prepared and saw real, measurable improvement. By Assessment 3, I was aiming for my most ambitious performance — and while the slide transitions felt different from practice at first and threw off my rhythm early on, I adapted mid-speech and found my timing again by the end.</p>
+      <p>Across these three speeches, I learned that public speaking is not just about what you say — it's about how you recover, adjust, and keep going.</p>
+    </div>
+  </section>
+
+  <section>
+    <p class="section-label">Course Framework</p>
+    <h2 class="section-title">Intended Learning Outcomes</h2>
+    <p style="font-size:0.9rem;color:var(--muted);margin-bottom:1rem;">My portfolio is organised around the five ILOs of this course, each addressed across the three assessments below.</p>
+    <div class="ilos">
+      <div class="ilo-card"><span class="ilo-num">1</span><p class="ilo-text">Employ strategic persuasive techniques and rhetorical skills to construct compelling arguments and speeches.</p></div>
+      <div class="ilo-card"><span class="ilo-num">2</span><p class="ilo-text">Demonstrate audience awareness by constructing content targeted to demographics and cultural context.</p></div>
+      <div class="ilo-card"><span class="ilo-num">3</span><p class="ilo-text">Apply verbal skills — tone, pitch, and pacing — to improve speech clarity and engagement.</p></div>
+      <div class="ilo-card"><span class="ilo-num">4</span><p class="ilo-text">Utilise non-verbal communication skills to enhance the effectiveness of speech delivery.</p></div>
+      <div class="ilo-card"><span class="ilo-num">5</span><p class="ilo-text">Engage in and reflect on peer learning to continuously improve verbal and non-verbal public speaking skills.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="section-label">Assessed Speeches</p>
+    <h2 class="section-title">The Three Performances</h2>
+    <div class="assessments">
+
+      <!-- ASSESSMENT 1 -->
+      <div class="assessment-card">
+        <div class="assessment-header">
+          <div class="assessment-badge"><div class="num">01</div><div class="lbl">Assessment</div></div>
+          <div>
+            <div class="assessment-title">"La — Bridge of Connections"</div>
+            <div class="assessment-subtitle">Elevator Pitch · Module 1 · Foundations of Public Speaking</div>
+          </div>
+        </div>
+        <div class="assessment-body">
+          <div style="margin-bottom:1.2rem;">
+            <a href="https://drive.google.com/file/d/1oScpz684S0Z2LQfq7rFOFWY2C824k_0B/view?usp=sharing" target="_blank" style="display:inline-flex;align-items:center;gap:0.6rem;background:var(--accent);color:#fff;padding:0.75rem 1.4rem;border-radius:8px;text-decoration:none;font-size:0.9rem;font-weight:500;">▶ Watch Assessment 1 Video</a>
+          </div>
+          <div class="speech-excerpt">
+            <div class="speech-excerpt-label">Speech premise</div>
+            <p>"195 countries, thousands of languages — everyone communicates differently. But what if one word helped you connect with everyone instantly? The particle 'la' isn't just slang. It's what linguist Deborah Tannen calls a solidarity marker. Listen for it. Mirror it. Use it."</p>
+          </div>
+          <div class="reflection">
+            <h4>Reflection</h4>
+            <p>This was my most difficult performance — I was unwell on the day, and it showed. My voice cracked at several points, and I exceeded the time limit, which disrupted the tight structure an elevator pitch demands. The content itself was something I was genuinely interested in: the sociolinguistics of "la" as a solidarity marker, backed by Tannen's research and Google's Project Aristotle on psychological safety in teams. But the delivery didn't do the idea justice.</p>
+            <p>Looking back, I had not rehearsed enough with a running timer, and the nerves compounded the physical difficulty of the day. This assessment made clear what needed to change: breathing control, strict time discipline, and slowing down under pressure rather than rushing. It was a hard lesson, but a necessary one.</p>
+          </div>
+          <div class="pills">
+            <span class="pill">ILO 2 — Audience awareness (HK/multicultural context)</span>
+            <span class="pill">ILO 3 — Verbal delivery</span>
+            <span class="pill accent">Key lesson: timed rehearsal matters</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ASSESSMENT 2 -->
+      <div class="assessment-card">
+        <div class="assessment-header">
+          <div class="assessment-badge"><div class="num">02</div><div class="lbl">Assessment</div></div>
+          <div>
+            <div class="assessment-title">"You Are Not Just Donating Blood"</div>
+            <div class="assessment-subtitle">Persuasive Speech · Module 2 · Delivering Impactful Messages</div>
+          </div>
+        </div>
+        <div class="assessment-body">
+          <div style="margin-bottom:1.2rem;">
+            <a href="https://www.youtube.com/watch?v=_GrkRaqGbg0" target="_blank" style="display:inline-flex;align-items:center;gap:0.6rem;background:var(--accent);color:#fff;padding:0.75rem 1.4rem;border-radius:8px;text-decoration:none;font-size:0.9rem;font-weight:500;">▶ Watch Assessment 2 Video</a>
+          </div>
+          <div class="speech-excerpt">
+            <div class="speech-excerpt-label">Opening — ethos hook</div>
+            <p>"Let me show you this jacket. When I put it on, I'm not pretending to be a hero. I'm just someone who learned the truth: the Red Cross is the only organisation supplying blood to every single hospital in Hong Kong. Over 600 of them. Every surgery. Every cancer patient. Every new mother bleeding during childbirth. That blood comes from volunteers. From ordinary people."</p>
+          </div>
+          <div class="reflection">
+            <h4>Reflection</h4>
+            <p>Assessment 2 was where things genuinely turned around. I chose a topic I cared about — blood donation advocacy for the Red Cross — and that came through in the delivery. The speech was structured around the classical ethos-pathos-logos sequence: opening with a prop to establish credibility, building emotional stakes around the real-world consequences of blood shortages (red cells last 42 days; platelets just five), and closing with a specific, actionable call to action tied to donation drives on campus.</p>
+            <p>I rehearsed with a running timer multiple times and recorded myself to catch pacing issues. My voice was steadier, I finished within time, and peer feedback confirmed improvements in eye contact and vocal variety. The one thing I still needed to work on was slowing down during the emotional peaks — under pressure I still had a tendency to speed through them rather than let them land.</p>
+          </div>
+          <div class="pills">
+            <span class="pill">ILO 1 — Persuasion (ethos, pathos, logos)</span>
+            <span class="pill">ILO 3 — Vocal control</span>
+            <span class="pill">ILO 5 — Peer feedback integrated</span>
+            <span class="pill accent">Key lesson: preparation depth</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ASSESSMENT 3 -->
+      <div class="assessment-card">
+        <div class="assessment-header">
+          <div class="assessment-badge"><div class="num">03</div><div class="lbl">Assessment</div></div>
+          <div>
+            <div class="assessment-title">PechaKucha Presentation</div>
+            <div class="assessment-subtitle">Group Presentation · Module 3–4 · Inspirational Speaking &amp; Visuals</div>
+          </div>
+        </div>
+        <div class="assessment-body">
+          <div style="margin-bottom:1.2rem;">
+            <a href="https://drive.google.com/file/d/1pI-WRncsxsO981rGnrP9sz2qRQYf2Zpp/view?usp=sharing" target="_blank" style="display:inline-flex;align-items:center;gap:0.6rem;background:var(--accent);color:#fff;padding:0.75rem 1.4rem;border-radius:8px;text-decoration:none;font-size:0.9rem;font-weight:500;">▶ Watch Assessment 3 Video</a>
+          </div>
+          <div class="reflection">
+            <h4>Reflection</h4>
+            <p>The PechaKucha format — 20 slides, 20 seconds each, auto-advancing — was the most demanding structure I had worked with. In the early part of my delivery, the slide transitions felt different from how they had run in practice, and I wasn't able to keep up with the changes at first. That gap between what I had rehearsed and what was happening on screen threw off my rhythm.</p>
+            <p>But I adapted. Rather than losing composure or trying to chase the slides, I steadied my delivery, focused on what I wanted to communicate, and found my timing again. By the latter part of the presentation the slides and my speech were back in sync, and I was able to finish with the stage presence and energy I had prepared for. Working with Steven also pushed me — coordinating a seamless handoff between speakers under a strict auto-advance format required genuine trust and shared preparation.</p>
+            <p>This assessment taught me that adaptability under pressure is its own skill. You can prepare everything and still face something unexpected on the day. How you respond to that moment is what separates a composed speaker from a rattled one — and getting that recovery right by the end was something I was proud of.</p>
+          </div>
+          <div class="pills">
+            <span class="pill">ILO 1 — Rhetoric &amp; structure</span>
+            <span class="pill">ILO 4 — Stage presence</span>
+            <span class="pill">ILO 5 — Peer collaboration</span>
+            <span class="pill accent">Key lesson: adaptability under pressure</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <p class="section-label">Overall Reflection</p>
+    <h2 class="section-title">Growth Across the Semester</h2>
+    <div class="journey">
+      <div class="journey-step">
+        <div class="step-icon">🌱</div>
+        <div class="step-label">Assessment 1</div>
+        <div class="step-headline">Honest stumble</div>
+        <p class="step-note">Illness, nerves, and under-rehearsed timing exposed what I didn't yet have. A hard but necessary starting point.</p>
+      </div>
+      <div class="journey-step">
+        <div class="step-icon">📈</div>
+        <div class="step-label">Assessment 2</div>
+        <div class="step-headline">Real improvement</div>
+        <p class="step-note">Deeper preparation, self-recording, and genuine investment in the topic produced a measurably stronger, more confident performance.</p>
+      </div>
+      <div class="journey-step">
+        <div class="step-icon">🎯</div>
+        <div class="step-label">Assessment 3</div>
+        <div class="step-headline">Adapt and recover</div>
+        <p class="step-note">An unexpected difference in slide timing tested my composure — I adjusted, found my rhythm again, and finished strong.</p>
+      </div>
+    </div>
+    <div style="margin-top:2rem;max-width:680px;">
+      <p style="font-size:0.92rem;line-height:1.85;color:#3a3632;">The single biggest lesson this course gave me is that preparation is necessary but not sufficient. Speeches happen in real time, in real rooms, with real variables. What LANG2068 taught me — across three very different formats — is how to close that gap a little more each time, and how to keep going composedly when it doesn't close completely.</p>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  LANG2068 Speaking with Impact · 2025–26 Spring · HKUST<br>
+  <span style="opacity:0.5;">Learning Portfolio · Assessment 4 · Achintya</span>
+</footer>
+
+</body>
+</html>
